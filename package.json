@@ -6,7 +6,12 @@
     "dev": "next dev",
     "build": "prisma generate && next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "db:generate": "prisma generate",
+    "db:migrate": "prisma migrate dev",
+    "db:seed:categories": "tsx prisma/seed-categories.ts",
+    "db:seed:products": "tsx prisma/seed-products.ts",
+    "db:seed": "npm run db:seed:categories && npm run db:seed:products"
   },
   "dependencies": {
     "@base-ui/react": "^1.8.0",
