@@ -208,3 +208,18 @@ export const blogArticles: BlogArticle[] = [
 export function getBlogArticleBySlug(slug: string) {
   return blogArticles.find((article) => article.slug === slug);
 }
+
+export function getAdjacentBlogArticles(slug: string) {
+  const index = blogArticles.findIndex((article) => article.slug === slug);
+
+  if (index === -1) {
+    return { prev: null, next: null };
+  }
+
+  const count = blogArticles.length;
+
+  return {
+    prev: blogArticles[(index - 1 + count) % count] ?? null,
+    next: blogArticles[(index + 1) % count] ?? null,
+  };
+}
